@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Knee Plan">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Knee Recovery Plan</title>
+<style>
+:root{
+  --bg:#f3f6f6; --card:#ffffff; --text:#14201f; --muted:#5d6b6a; --line:#dfe6e5;
+  --accent:#0f766e; --accent-soft:#e3f3f1; --hl:#effbf9; --done:#9aa6a5; --warn:#b45309;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1312; --card:#151f1e; --text:#e8efee; --muted:#93a3a1; --line:#25322f;
+    --accent:#2dd4bf; --accent-soft:#12302c; --hl:#11302b; --done:#5f6f6c; --warn:#f59e0b; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+b{font-weight:650}
+button{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
+  padding:calc(env(safe-area-inset-top) + 8px) 16px 10px;border-bottom:1px solid var(--line)}
+.titlerow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.apptitle{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.iconbtn{border:0;background:transparent;padding:6px;border-radius:10px;font-size:20px;line-height:1;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:8px;margin-top:4px}
+.nav .arrow{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;color:var(--accent)}
+.nav .arrow:disabled{opacity:.3}
+.nav .center{flex:1;text-align:center;border:0;background:transparent;padding:2px 0}
+.nav .big{font-size:20px;font-weight:700;display:block}
+.nav .small{font-size:13px;color:var(--muted);display:block}
+main{padding:12px 14px calc(env(safe-area-inset-bottom) + 92px);max-width:760px;margin:0 auto}
+main.wide{max-width:none}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin:0 6px 6px 0}
+.chip.today{background:var(--accent);color:#fff}
+.progress{display:flex;align-items:center;gap:10px;margin:4px 0 12px;font-size:13px;color:var(--muted)}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:12px}
+.card.hl{background:var(--hl);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 0 6px}
+.sechead h3{margin:0;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.count{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.count.ok{color:var(--accent);font-weight:600}
+.item{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:transparent;border:0;
+  padding:10px 2px;border-top:1px solid var(--line);cursor:pointer}
+.sec .item:first-of-type{border-top:0}
+.item .box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--accent);margin-top:0;position:relative;transition:background .15s}
+.item.done .box{background:var(--accent)}
+.item.done .box::after{content:"";position:absolute;left:7px;top:2px;width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.item .txt{flex:1;padding-top:1px}
+.item.done .txt{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--done)}
+.item.plain{cursor:default;color:var(--muted)}
+.item.plain .box{border-style:dashed;opacity:.35}
+.sec+.sec{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.note{font-size:14.5px}
+.note summary{font-weight:650;cursor:pointer;color:var(--accent);list-style:none}
+.note summary::-webkit-details-marker{display:none}
+.note summary::before{content:"ⓘ  "}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font-weight:600;color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.danger{color:#dc2626}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.center-row{text-align:center;margin:4px 0 12px}
+/* week view */
+details.day{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;overflow:hidden}
+details.day.istoday{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+details.day>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+details.day>summary::-webkit-details-marker{display:none}
+details.day>summary .d{flex:1}
+details.day>summary .d b{display:block;font-size:16.5px}
+details.day>summary .d span{font-size:12.5px;color:var(--muted)}
+details.day>summary .chev{color:var(--muted);transition:transform .2s}
+details.day[open]>summary .chev{transform:rotate(90deg)}
+details.day .body{padding:0 14px 12px}
+.ring{--p:0;flex:none;width:38px;height:38px;border-radius:50%;
+  background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;font-size:11px;font-weight:700}
+.ring::before{content:"";grid-area:1/1;width:30px;height:30px;border-radius:50%;background:var(--card)}
+.ring span{grid-area:1/1;position:relative}
+.ring.full span{color:var(--accent)}
+/* table view */
+.doc h1{font-size:22px;line-height:1.2;margin:4px 0 4px}
+.doc .subt{color:var(--muted);font-size:14px;margin-bottom:12px}
+.doc h2{font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:18px 0 8px;border-bottom:2px solid var(--accent);padding-bottom:4px}
+.rowcard h4{margin:0 0 2px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rowcard .dates{font-style:italic;color:var(--muted);font-size:13.5px;margin-bottom:6px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:10px 0 0}
+.link{border:0;background:transparent;color:var(--accent);font-size:13.5px;font-weight:600;padding:4px 0}
+.seg{display:flex;background:var(--line);border-radius:10px;padding:2px;margin:0 0 12px}
+.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:7px;font-size:14px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-bottom:12px}
+table{border-collapse:collapse;min-width:860px;width:100%;font-size:14px}
+th{background:var(--accent);color:#fff;text-align:left;padding:8px 10px;font-weight:650;position:sticky;top:0}
+td{border-top:1px solid var(--line);padding:6px 10px;vertical-align:top;border-left:1px solid var(--line)}
+td:first-child,th:first-child{position:sticky;left:0;z-index:1;border-left:0}
+td:first-child{background:var(--card);font-weight:650;min-width:110px;box-shadow:1px 0 0 var(--line)}
+tr.hl td{background:var(--hl)}
+td .item{padding:6px 0;gap:8px}
+td .item .box{width:20px;height:20px}
+td .item.done .box::after{left:5px;top:1px}
+td .dates{font-style:italic;font-weight:400;color:var(--muted);font-size:12.5px}
+.hint{font-size:13px;color:var(--muted);margin:-4px 0 10px}
+/* tabbar */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;
+  background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px)}
+nav.tabs button{flex:1;border:0;background:transparent;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:11.5px;font-weight:600}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button.on{color:var(--accent)}
+dialog{border:0;border-radius:18px;padding:18px;width:min(92vw,420px);background:var(--card);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog h3{margin:0 0 8px}
+dialog p{color:var(--muted);font-size:14px;margin:6px 0 12px}
+dialog .btn{width:100%;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);background:var(--text);color:var(--bg);
+  padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="titlerow">
+    <div class="apptitle">Knee Recovery Plan</div>
+    <button class="iconbtn" id="settingsBtn" aria-label="Settings">⚙︎</button>
+  </div>
+  <div class="nav" id="nav"></div>
+</header>
+<main id="main"></main>
+<nav class="tabs" id="tabs">
+  <button data-view="day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>Day</button>
+  <button data-view="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M7 14h10M7 18h10"/></svg>Week</button>
+  <button data-view="table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Full Plan</button>
+</nav>
+<input type="date" id="datePick" style="position:fixed;opacity:0;pointer-events:none;left:0;top:0;width:1px;height:1px">
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<dialog id="settings">
+  <h3>Settings</h3>
+  <p>Works fully offline. Your check-offs are saved on this phone only. Make a backup now and then so you never lose them.</p>
+  <button class="btn primary" id="exportBtn">Export backup</button>
+  <button class="btn" id="importBtn">Import backup</button>
+  <button class="btn danger" id="resetBtn">Clear all check-offs</button>
+  <button class="btn" id="closeSettings">Close</button>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= PLAN DATA (from the PDF, nothing removed) =================
+   "~" prefix = plain text (not a task, e.g. "None"). */
+const PLAN_TITLE = 'Left Knee Tendinitis Recovery & Safe Stretching Roadmap';
+const PLAN_SUB = 'Left Distal Hamstring Tendinitis + Mild Arthritis • Dec 2026 – Jun 2027';
+const START = '2026-12-08', END = '2027-06-30';
+
+const WEEK1_TITLE = 'Week 1: Day-by-Day (Post-Injection & Shockwave)';
+const WEEK1 = {
+  '2026-12-08': { ex:['~None'], st:['~None'],
+    no:['Rest; normal walking only; no heat/ice on knee'] },
+  '2026-12-09': { ex:['~None'], st:['Upper body, shoulders, chest','Gentle upper/mid-back bends (cobra)'],
+    no:['Normal walking; no lower-body stretching or saunas'] },
+  '2026-12-10': { ex:['~None'], st:['<b>Right-leg front splits</b> (keep back left knee on soft pad)','Backbends (cobra, camel, bridge/wheel)','Bent-knee frog pose <i>(skip straight-leg middle splits)</i>'],
+    no:['<b>Pole class:</b> upper body/spins/backbends only; micro-bend left knee; warm rice pack OK'] },
+  '2026-12-11': { ex:['2-leg isometric bridge holds (3×15s, knees bent 45°)'], st:['Left hip flexors &amp; quads','Backbends &amp; chest/shoulders','Bent-knee butterfly / frog'],
+    no:['Take collagen + Vit C 45 min before bridges'] },
+  '2026-12-12': { ex:['~Rest'], st:['<b>Right-leg front splits</b> (pad under back left knee)','Glutes / pigeon &amp; Backbends'],
+    no:['Normal walking; warm rice pack if stiff'] },
+  '2026-12-13': { ex:['2-leg isometric bridge holds (4×20s)'], st:['Quads, hip flexors, backbends','Bent-knee frog pose <i>(no straight-leg straddle yet)</i>'],
+    no:['Pain check: keep ≤ 3/10, back to normal next morning'] },
+  '2026-12-14': { ex:['Light bridges (if no extra treatment)'], st:['Upper body &amp; backbends only'],
+    no:['<b>Doctor follow-up:</b> ask injection type + travel exercises'] },
+};
+
+const ROADMAP_TITLE = 'Week-by-Week Roadmap (Through Full Healing)';
+/* act items: string, or {t, from, to} = shown in Day/Week view only on those dates */
+const PHASES = [
+  { id:'w2', name:'Week 2', dates:'Dec 15 – Dec 21', start:'2026-12-15', end:'2026-12-21', freq:'3x/week', target:3,
+    ex:['2-leg isometric bridges (4×30s)','Standing calf raises (3×12)'],
+    st:['<b>Right-leg front splits</b> (2–3x/wk) &amp; <b>Backbends</b> (bridge/wheel, camel, cobra)',
+        '<b>Middle split sub:</b> Bent-knee frog &amp; butterfly <i>(skip straight-leg middle splits)</i>',
+        'Low lunge, pigeon, quads'],
+    act:[{t:'<b>Dec 18: Leave for trip</b>', from:'2026-12-18', to:'2026-12-18'},
+         {t:'Stand/walk every 1–2 hrs on flights', from:'2026-12-18', to:'2026-12-21'}] },
+  { id:'w3', name:'Week 3', dates:'Dec 22 – Dec 28', start:'2026-12-22', end:'2026-12-28', freq:'3x/week', target:3,
+    ex:['Isometric bridges (5×45s)','Banded prone knee curls (3×10)','Calf raises (3×15)'],
+    st:['<b>Right-leg front splits</b> &amp; <b>backbends</b>',
+        'Bent-knee frog / straddle with <b>left knee slightly bent</b>',
+        'Soft-knee leg swings (no forced holds)'],
+    act:['<b>Noticeable daily walking relief begins</b>'] },
+  { id:'w4', name:'Week 4', dates:'Dec 29 – Jan 4', start:'2026-12-29', end:'2027-01-04', freq:'3x/week', target:3,
+    ex:['Slow 2-leg bridge lowers (3×12, 3s down)','Soft-knee bodyweight RDLs (3×10)'],
+    st:['<b>Right-leg front splits</b> &amp; <b>backbends</b>',
+        '<b>Modified middle splits / pancake:</b> micro-bend left knee (or rolled towel under knee)',
+        'Left bent-knee forward fold &amp; strap stretch (10° bend, toes pointed)'],
+    act:['Modified pole OK (spins, inverts, backbends, right splits; no left front splits)'] },
+  { id:'w5', name:'Week 5', dates:'Jan 5 – Jan 11', start:'2027-01-05', end:'2027-01-11', freq:'3x/week', target:3,
+    ex:['1-leg eccentric bridge lowers (3×8)','Light weighted soft-knee RDLs (3×10)'],
+    st:['<b>Right-leg splits</b> &amp; <b>backbends</b>',
+        '<b>Middle splits</b> on blocks/slider with soft left knee (stop before inner-back knee tension)',
+        'Left half-splits on blocks (10° knee bend)'],
+    act:['Test 1–2 gentle yoga flows to prep for YTT'] },
+  { id:'w6', name:'Week 6', dates:'Jan 12 – Jan 16', start:'2027-01-12', end:'2027-01-16', freq:'3x/week', target:3,
+    ex:['Light RDLs &amp; 2-leg isometric holds (3×30s)'],
+    st:['Gentle backbends, right-leg stretches, bent-knee yoga folds &amp; soft-knee straddles'],
+    act:['Taper heavy workouts so legs are fresh for YTT'] },
+  { id:'w65', name:'Weeks 6.5–8', dates:'Jan 17 – Jan 29', start:'2027-01-17', end:'2027-01-29', freq:'2–3x/wk', target:2, hl:true,
+    ex:['Isometric bridge holds only (3×30–45s, 2–3x/wk to calm tendon)'],
+    st:['<b>Full backbends</b> (<i>Urdhva Dhanurasana</i>, Camel, Cobra) &amp; <b>right-leg splits</b> OK',
+        '<b>Middle splits / wide-leg folds</b> (<i>Upavistha Konasana</i>): micro-bend left knee',
+        'Micro-bend left knee in Down Dog, Pyramid, Triangle, Forward Folds'],
+    act:['<b>YOGA TEACHER TRAINING</b>','Use blocks; skip full left front splits'] },
+  { id:'w9', name:'Weeks 9–12', dates:'Jan 30 – Feb 28', start:'2027-01-30', end:'2027-02-28', freq:'3x/week', target:3,
+    ex:['Weighted RDLs (3×10)','1-leg bridges (3×10)','Split squats (3×8)'],
+    st:['<b>Full backbends &amp; right-leg splits</b>',
+        'Gradually straighten left knee in <b>middle splits</b> &amp; pancake',
+        'Left active half-splits &amp; elevated front splits on blocks (2–3x/wk max)'],
+    act:['<b>Substantial tendon remodeling complete</b> (daily life &amp; normal yoga pain-free)'] },
+  { id:'m3', name:'Months 3–6', dates:'Mar – Jun 2027', start:'2027-03-01', end:'2027-06-30', freq:'2x/week', target:2,
+    ex:['Continue hamstring/calf strength (2x/week)'],
+    st:['<b>Full middle splits, backbends, right splits</b>',
+        'Gradually straighten left knee into <b>full left front splits</b> (2–3x/wk max)'],
+    act:['<b>100% healed for deep, straight-leg front &amp; middle splits</b>'] },
+];
+const RULE = '<b>Quick Middle-Split Rule:</b> Straight-leg middle splits and wide straddles pull heavily on the <b>medial (inner) hamstring tendons</b> right behind the knee. For Weeks 1–3, swap them for <b>bent-knee frog pose</b> (which opens your inner thighs/hips while completely relaxing the knee tendons), then reintroduce straddles in Week 4 with a rolled towel or slight bend under your left knee.';
+
+/* ================= DATE HELPERS ================= */
+const pad = n => String(n).padStart(2,'0');
+const toD = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const add = (s,n) => { const d = toD(s); d.setDate(d.getDate()+n); return iso(d); };
+const diff = (a,b) => Math.round((toD(b)-toD(a))/864e5);
+const todayIso = () => iso(new Date());
+const clamp = s => s < START ? START : s > END ? END : s;
+const fmt = (s,o={weekday:'short',month:'short',day:'numeric'}) => toD(s).toLocaleDateString('en-US',o);
+const fmtShort = s => toD(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const blockIdx = s => Math.floor(diff(START,s)/7);
+const blockStart = i => add(START, i*7);
+const LAST_BLOCK = blockIdx(END);
+
+/* ================= STATE ================= */
+const KEY = 'kneeplan.v1';
+let S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
+S.checks ||= {};
+let UI; try { UI = JSON.parse(localStorage.getItem('kneeplan.ui')) || {}; } catch { UI = {}; }
+let view = UI.view || 'day';
+let tableMode = UI.tableMode || 'cards';
+let cur = clamp(todayIso());
+let wk = blockIdx(cur);
+const openDays = new Set([todayIso()]);
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const saveUI = () => localStorage.setItem('kneeplan.ui', JSON.stringify({view, tableMode}));
+const isDone = k => !!S.checks[k];
+
+/* ================= BUILD A DAY ================= */
+const mk = (arr, prefix) => arr.map((h,i) => h == null ? null : ({
+  key: prefix + i, html: h.replace(/^~/,''), plain: h.startsWith('~') })).filter(Boolean);
+
+function phaseOf(ds){ return PHASES.find(p => ds >= p.start && ds <= p.end); }
+
+function getDay(ds){
+  if (WEEK1[ds]) {
+    const w = WEEK1[ds];
+    return { ds, tag:'Week 1', sub:'Post-injection & shockwave', hl:false, sections:[
+      { id:'ex', label:'Exercises', items: mk(w.ex, `${ds}|ex|`) },
+      { id:'st', label:'Safe Stretches', items: mk(w.st, `${ds}|st|`) },
+      { id:'no', label:'Notes / Activity', items: mk(w.no, `${ds}|no|`) } ] };
+  }
+  const p = phaseOf(ds);
+  if (!p) return null;
+  const act = p.act.map(a => typeof a === 'string' ? a : (ds >= a.from && ds <= a.to ? a.t : null));
+  const sections = [
+    { id:'ex', label:`Exercises (${p.freq})`, freq:p.freq, target:p.target, items: mk(p.ex, `${ds}|${p.id}|ex|`) },
+    { id:'st', label:'Safe Stretches', items: mk(p.st, `${ds}|${p.id}|st|`) } ];
+  const ai = mk(act, `${ds}|${p.id}|act|`);
+  if (ai.length) sections.push({ id:'act', label:'Activity / Milestones', items: ai });
+  return { ds, tag:p.name, sub:p.dates, hl:!!p.hl, sections };
+}
+
+function dayStats(day){
+  let t=0, d=0;
+  day.sections.forEach(s => s.items.forEach(it => { if (!it.plain){ t++; if (isDone(it.key)) d++; } }));
+  return { t, d };
+}
+
+function sessionsThisWeek(ds){
+  const b = blockStart(blockIdx(ds)); let n = 0;
+  for (let i=0;i<7;i++){ const x = add(b,i); if (x > END) break;
+    const day = getDay(x); if (!day) continue;
+    const ex = day.sections.find(s => s.id==='ex');
+    if (ex && ex.items.some(it => !it.plain && isDone(it.key))) n++; }
+  return n;
+}
+
+/* ================= RENDER HELPERS ================= */
+const itemHTML = it => it.plain
+  ? `<div class="item plain"><span class="box"></span><span class="txt">${it.html}</span></div>`
+  : `<button class="item ${isDone(it.key)?'done':''}" data-key="${it.key}" role="checkbox" aria-checked="${isDone(it.key)}"><span class="box"></span><span class="txt">${it.html}</span></button>`;
+
+function sectionsHTML(day){
+  return day.sections.map(s => {
+    let count = '';
+    if (s.freq){ const n = sessionsThisWeek(day.ds);
+      count = `<span class="count ${n>=s.target?'ok':''}">${n} session${n===1?'':'s'} this week</span>`; }
+    return `<div class="sec"><div class="sechead"><h3>${s.label}</h3>${count}</div>${s.items.map(itemHTML).join('')}</div>`;
+  }).join('');
+}
+const ruleHTML = (open) => `<details class="card note" ${open?'open':''}><summary>Quick Middle-Split Rule</summary><p style="margin:8px 0 0">${RULE.replace('<b>Quick Middle-Split Rule:</b> ','')}</p></details>`;
+const ring = (d,t) => { const p = t ? Math.round(d/t*100) : 0;
+  return `<div class="ring ${t && d===t?'full':''}" style="--p:${p}"><span>${t? (d===t?'✓':`${d}/${t}`) : '–'}</span></div>`; };
+
+/* ================= VIEWS ================= */
+const $main = document.getElementById('main'), $nav = document.getElementById('nav');
+
+function renderDay(){
+  const day = getDay(cur), st = dayStats(day), isToday = cur === todayIso();
+  $nav.innerHTML = `
+    <button class="arrow" data-act="prev" ${cur<=START?'disabled':''} aria-label="Previous day">‹</button>
+    <button class="center" data-act="pick"><span class="big">${fmt(cur)}</span><span class="small">${isToday?'Today':fmt(cur,{year:'numeric'})} · tap to pick date</span></button>
+    <button class="arrow" data-act="next" ${cur>=END?'disabled':''} aria-label="Next day">›</button>`;
+  $main.className = '';
+  $main.innerHTML = `
+    <div>${isToday?'<span class="chip today">Today</span>':''}<span class="chip">${day.tag}</span><span class="chip">${day.sub}</span></div>
+    <div class="progress"><div class="bar"><i style="width:${st.t?st.d/st.t*100:0}%"></i></div><span>${st.d} of ${st.t} done</span></div>
+    <div class="card ${day.hl?'hl':''}">${sectionsHTML(day)}</div>
+    ${cur <= '2027-01-04' ? ruleHTML(false) : ''}
+    ${!isToday && todayIso()>=START && todayIso()<=END ? '<div class="center-row"><button class="btn" data-act="today">Jump to today</button></div>' : ''}`;
+}
+
+function renderWeek(){
+  const b = blockStart(wk), e = [6,0].map(()=>0) && (add(b,6) > END ? END : add(b,6));
+  const days = []; for (let i=0;i<7;i++){ const x = add(b,i); if (x<=END) days.push(x); }
+  const phases = [...new Set(days.map(x => getDay(x).tag))];
+  if (!days.some(x => openDays.has(x))) openDays.add(days.includes(todayIso()) ? todayIso() : days[0]);
+  let wt=0, wd=0;
+  const cards = days.map(x => { const day = getDay(x), s = dayStats(day); wt+=s.t; wd+=s.d;
+    const isT = x === todayIso();
+    return `<details class="day ${isT?'istoday':''}" data-day="${x}" ${openDays.has(x)?'open':''}>
+      <summary>${ring(s.d,s.t)}<div class="d"><b>${fmt(x)}${isT?' · Today':''}</b><span>${day.tag} · ${s.d} of ${s.t} done</span></div><span class="chev">›</span></summary>
+      <div class="body ${day.hl?'':''}">${sectionsHTML(day)}<div style="text-align:right"><button class="link" data-goday="${x}">Open in Day view ›</button></div></div></details>`; }).join('');
+  $nav.innerHTML = `
+    <button class="arrow" data-act="wprev" ${wk<=0?'disabled':''} aria-label="Previous week">‹</button>
+    <div class="center"><span class="big">Week ${wk+1}</span><span class="small">${fmtShort(b)} – ${fmtShort(e)}</span></div>
+    <button class="arrow" data-act="wnext" ${wk>=LAST_BLOCK?'disabled':''} aria-label="Next week">›</button>`;
+  $main.className = '';
+  $main.innerHTML = `
+    <div>${phases.map(p=>`<span class="chip">${p}</span>`).join('')}</div>
+    <div class="progress"><div class="bar"><i style="width:${wt?wd/wt*100:0}%"></i></div><span>${wd} of ${wt} done this week</span></div>
+    <div class="btnrow"><button class="btn" data-act="expand">Expand all</button><button class="btn" data-act="collapse">Collapse all</button>
+    ${days.includes(todayIso())?'':(todayIso()>=START&&todayIso()<=END?'<button class="btn" data-act="wtoday">This week</button>':'')}</div>
+    ${cards}
+    ${b <= '2027-01-04' ? ruleHTML(false) : ''}`;
+}
+
+function cell(arr, prefix){ return mk(arr.map(a => typeof a==='string'?a:a.t), prefix).map(itemHTML).join(''); }
+
+function renderTable(){
+  $nav.innerHTML = `<div class="center"><span class="big">Full Plan</span><span class="small">Dec 8, 2026 – Jun 30, 2027</span></div>`;
+  const seg = `<div class="seg"><button data-tm="cards" class="${tableMode==='cards'?'on':''}">Cards</button><button data-tm="table" class="${tableMode==='table'?'on':''}">Table</button></div>`;
+  const hint = `<p class="hint">Week 1 checks are shared with the Day view. Roadmap checks mark an item as done/achieved for that whole phase.</p>`;
+  let w1, rm;
+  if (tableMode === 'cards'){
+    w1 = Object.entries(WEEK1).map(([ds,w]) => `<div class="card rowcard ${ds===todayIso()?'hl':''}">
+      <h4>${fmt(ds)}<button class="link" data-goday="${ds}">Day view ›</button></h4>
+      <div class="lbl">Exercises</div>${cell(w.ex,`${ds}|ex|`)}
+      <div class="lbl">Safe Stretches</div>${cell(w.st,`${ds}|st|`)}
+      <div class="lbl">Notes / Activity</div>${cell(w.no,`${ds}|no|`)}</div>`).join('');
+    rm = PHASES.map(p => `<div class="card rowcard ${p.hl?'hl':''}">
+      <h4>${p.name}<button class="link" data-goweek="${p.start}">Week view ›</button></h4><div class="dates">${p.dates}</div>
+      <div class="lbl">Exercises (3x/week)</div>${cell(p.ex,`phase|${p.id}|ex|`)}
+      <div class="lbl">Safe Stretches</div>${cell(p.st,`phase|${p.id}|st|`)}
+      <div class="lbl">Activity / Milestones</div>${cell(p.act,`phase|${p.id}|act|`)}</div>`).join('');
+  } else {
+    w1 = `<div class="tablewrap"><table><thead><tr><th>Date</th><th>Exercises</th><th>Safe Stretches</th><th>Notes / Activity</th></tr></thead><tbody>${
+      Object.entries(WEEK1).map(([ds,w]) => `<tr class="${ds===todayIso()?'hl':''}"><td><button class="link" style="color:inherit;font-weight:650" data-goday="${ds}">${fmt(ds)}</button></td><td>${cell(w.ex,`${ds}|ex|`)}</td><td>${cell(w.st,`${ds}|st|`)}</td><td>${cell(w.no,`${ds}|no|`)}</td></tr>`).join('')
+    }</tbody></table></div>`;
+    rm = `<div class="tablewrap"><table><thead><tr><th>Week &amp; Dates</th><th>Exercises (3x/week)</th><th>Safe Stretches</th><th>Activity / Milestones</th></tr></thead><tbody>${
+      PHASES.map(p => `<tr class="${p.hl?'hl':''}"><td><button class="link" style="color:inherit;font-weight:650;text-align:left" data-goweek="${p.start}">${p.name}</button><div class="dates">${p.dates}</div></td><td>${cell(p.ex,`phase|${p.id}|ex|`)}</td><td>${cell(p.st,`phase|${p.id}|st|`)}</td><td>${cell(p.act,`phase|${p.id}|act|`)}</td></tr>`).join('')
+    }</tbody></table></div><p class="hint">Swipe the table sideways to see all columns.</p>`;
+  }
+  $main.className = tableMode==='table' ? 'wide' : '';
+  $main.innerHTML = `<div class="doc">${seg}<h1>${PLAN_TITLE}</h1><div class="subt">${PLAN_SUB}</div>${hint}
+    <h2>${WEEK1_TITLE}</h2>${w1}<h2>${ROADMAP_TITLE}</h2>${rm}
+    <div class="card note hl" style="border-left:4px solid var(--accent)">${RULE}</div></div>`;
+}
+
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.view===view));
+  ({day:renderDay, week:renderWeek, table:renderTable})[view]();
+}
+function go(v, opts={}){ view = v; saveUI(); render(); if (!opts.keepScroll) window.scrollTo(0,0); }
+
+/* ================= EVENTS ================= */
+document.addEventListener('click', e => {
+  const it = e.target.closest('.item[data-key]');
+  if (it){ const k = it.dataset.key; if (S.checks[k]) delete S.checks[k]; else S.checks[k] = Date.now(); save(); render(); return; }
+  const a = e.target.closest('[data-act]'); const act = a && a.dataset.act;
+  if (act==='prev'){ cur = add(cur,-1); render(); }
+  else if (act==='next'){ cur = add(cur,1); render(); }
+  else if (act==='today'){ cur = clamp(todayIso()); go('day'); }
+  else if (act==='pick'){ const p = document.getElementById('datePick'); p.min=START; p.max=END; p.value=cur;
+    try { p.showPicker(); } catch { p.focus(); p.click(); } }
+  else if (act==='wprev'){ wk--; go('week'); }
+  else if (act==='wnext'){ wk++; go('week'); }
+  else if (act==='wtoday'){ wk = blockIdx(clamp(todayIso())); go('week'); }
+  else if (act==='expand'){ document.querySelectorAll('details.day').forEach(d => { d.open = true; openDays.add(d.dataset.day); }); }
+  else if (act==='collapse'){ document.querySelectorAll('details.day').forEach(d => { d.open = false; openDays.delete(d.dataset.day); }); }
+  const gd = e.target.closest('[data-goday]'); if (gd){ e.preventDefault(); cur = gd.dataset.goday; go('day'); }
+  const gw = e.target.closest('[data-goweek]'); if (gw){ wk = blockIdx(gw.dataset.goweek); go('week'); }
+  const tm = e.target.closest('[data-tm]'); if (tm){ tableMode = tm.dataset.tm; saveUI(); render(); }
+  const tab = e.target.closest('#tabs button'); if (tab){
+    if (tab.dataset.view==='week' && view==='day') wk = blockIdx(cur);
+    go(tab.dataset.view); }
+});
+document.addEventListener('toggle', e => {
+  const d = e.target; if (d.matches && d.matches('details.day')) { d.open ? openDays.add(d.dataset.day) : openDays.delete(d.dataset.day); }
+}, true);
+document.getElementById('datePick').addEventListener('change', e => { if (e.target.value){ cur = clamp(e.target.value); render(); } });
+
+// swipe left/right to change day / week
+let tx=0, ty=0, tt=0;
+$main.addEventListener('touchstart', e => { const t=e.touches[0]; tx=t.clientX; ty=t.clientY; tt=Date.now(); }, {passive:true});
+$main.addEventListener('touchend', e => {
+  if (view==='table') return;
+  const t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty;
+  if (Math.abs(dx) > 70 && Math.abs(dy) < 45 && Date.now()-tt < 600){
+    if (view==='day'){ const n = add(cur, dx<0?1:-1); if (n>=START && n<=END){ cur=n; render(); } }
+    else { const n = wk + (dx<0?1:-1); if (n>=0 && n<=LAST_BLOCK){ wk=n; go('week'); } }
+  }
+}, {passive:true});
+
+// refresh "today" if the app stays open past midnight / comes back from background
+let lastToday = todayIso();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState==='visible' && todayIso()!==lastToday){ lastToday = todayIso(); cur = clamp(lastToday); wk = blockIdx(cur); openDays.add(lastToday); render(); }
+});
+
+/* ================= SETTINGS / BACKUP ================= */
+const dlg = document.getElementById('settings');
+const toast = m => { const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); };
+document.getElementById('settingsBtn').onclick = () => dlg.showModal();
+document.getElementById('closeSettings').onclick = () => dlg.close();
+document.getElementById('exportBtn').onclick = async () => {
+  const name = `knee-plan-backup-${todayIso()}.json`;
+  const file = new File([JSON.stringify(S)], name, {type:'application/json'});
+  try { if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:'Knee plan backup'}); return; } } catch(err){ if (err.name==='AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; a.click();
+};
+document.getElementById('importBtn').onclick = () => document.getElementById('importFile').click();
+document.getElementById('importFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (!d.checks) throw 0; S = d; save(); render(); dlg.close(); toast('Backup restored'); }
+  catch { toast('That file is not a valid backup'); }
+  e.target.value = '';
+};
+document.getElementById('resetBtn').onclick = () => {
+  if (confirm('Clear ALL check-offs? This cannot be undone (unless you have a backup).')){ S = {checks:{}}; save(); render(); dlg.close(); toast('All check-offs cleared'); }
+};
+
+render();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

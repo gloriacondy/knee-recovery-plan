@@ -1,0 +1,23 @@
+{
+  "name": "Left Knee Recovery Plan",
+  "short_name": "Knee Plan",
+  "description": "Offline recovery roadmap for Left Distal Hamstring Tendinitis + Mild Arthritis (Dec 2026 – Jun 2027).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f6",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
