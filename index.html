@@ -291,7 +291,7 @@ function phaseOf(ds){ return PHASES.find(p => ds >= p.start && ds <= p.end); }
 function getDay(ds){
   if (WEEK1[ds]) {
     const w = WEEK1[ds];
-    return { ds, tag:'Week 1', sub:'Post-injection & shockwave', hl:false, sections:[
+    return { ds, tag:'Week 1', sub:'Hydrodissection & nerve blocks', hl:false, sections:[
       { id:'ex', label:'Exercises', items: mk(w.ex, `${ds}|ex|`) },
       { id:'st', label:'Safe Stretches', items: mk(w.st, `${ds}|st|`) },
       { id:'no', label:'Notes / Activity', items: mk(w.no, `${ds}|no|`) } ] };
