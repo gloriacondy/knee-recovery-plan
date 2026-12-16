@@ -301,13 +301,41 @@ function getDay(ds){
   }
   const p = phaseOf(ds);
   if (!p) return null;
+  const dow = toD(ds).getDay(); // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
+  const isTwoX = p.target === 2;
+  const isStrength = isTwoX ? (dow === 2 || dow === 5) : (dow === 2 || dow === 4 || dow === 6);
+  const isRest = dow === 0;
+  const dayType = isStrength ? 'Strength Day' : (isRest ? 'Rest & Recovery' : 'Mobility & Stretch Day');
+
   const act = p.act.map(a => typeof a === 'string' ? a : (ds >= a.from && ds <= a.to ? a.t : null));
-  const sections = [
-    { id:'ex', label:`Exercises (${p.freq})`, freq:p.freq, target:p.target, items: mk(p.ex, `${ds}|${p.id}|ex|`) },
-    { id:'st', label:'Safe Stretches', items: mk(p.st, `${ds}|${p.id}|st|`) } ];
+  const sections = [];
+
+  if (isStrength) {
+    sections.push({ id:'ex', label:`Strength (${p.freq}) — 48h tendon load`, freq:p.freq, target:p.target, items: mk([
+      'Take <b>Collagen (10–15g) + Vit C (50–100mg)</b> 30–60 min before exercises',
+      ...p.ex
+    ], `${ds}|${p.id}|ex|`) });
+    sections.push({ id:'st', label:'Light Post-Workout Mobility', items: mk([
+      'Warm rice pack (15–20 min) if stiff',
+      'Creatine monohydrate (3–5g daily)'
+    ], `${ds}|${p.id}|rec|`) });
+  } else if (isRest) {
+    sections.push({ id:'ex', label:'Tendon Rest Day', items: mk([
+      '~No heavy hamstring loading today (tendon remodels during rest)',
+      'Normal walking + warm rice pack (15–20 min) if stiff',
+      'Creatine monohydrate (3–5g daily)'
+    ], `${ds}|${p.id}|rest|`) });
+  } else {
+    sections.push({ id:'st', label:'Safe Stretches & Mobility', items: mk(p.st, `${ds}|${p.id}|st|`) });
+    sections.push({ id:'ex', label:'Recovery Check (24-hr Rule)', items: mk([
+      '24-hr check: knee feels calm after yesterday’s loading (≤ 3/10, no morning stiffness)',
+      'Warm rice pack (15–20 min) + Creatine (3–5g daily)'
+    ], `${ds}|${p.id}|chk|`) });
+  }
+
   const ai = mk(act, `${ds}|${p.id}|act|`);
   if (ai.length) sections.push({ id:'act', label:'Activity / Milestones', items: ai });
-  return { ds, tag:p.name, sub:p.dates, hl:!!p.hl, sections };
+  return { ds, tag:`${p.name} · ${dayType}`, sub:p.dates, hl:!!p.hl, sections };
 }
 
 function dayStats(day){
