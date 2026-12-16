@@ -161,7 +161,7 @@ dialog .btn{width:100%;margin-bottom:8px}
 /* ================= PLAN DATA (Updated Dec 17 after Dec 14 follow-up, rings/no-gym, fresh start) =================
    "~" prefix = plain text (not a task, e.g. "None"). */
 const PLAN_TITLE = 'Left Knee & Hamstring Recovery Roadmap';
-const PLAN_SUB = 'Distal Hamstring Tendinopathy + Mild OA (KL 2) • Rings & Travel Protocol • Dec 2026 – Jun 2027';
+const PLAN_SUB = 'Distal Hamstring Tendinopathy + Mild OA (KL 2) • TRX, Bands & Travel Protocol • Dec 2026 – Jun 2027';
 const START = '2026-12-08', END = '2027-06-30';
 
 const WEEK1_TITLE = 'Week 1: Clinic Treatments & Reset (Dec 8 – Dec 14)';
@@ -184,7 +184,7 @@ const WEEK1 = {
     no:['<b>Clinic Visit 2 (Dr. Kim):</b> Calf pain resolved, ROM improved, mild inner hamstring soreness only. 3-step PT done; cleared for travel!'] },
 };
 
-const ROADMAP_TITLE = 'Week-by-Week Roadmap (Fresh Start — Rings & Travel Friendly)';
+const ROADMAP_TITLE = 'Week-by-Week Roadmap (Fresh Start — TRX, Bands & Travel Friendly)';
 /* act items: string, or {t, from, to} = shown in Day/Week view only on those dates */
 const PHASES = [
   { id:'w2', name:'Week 2 (Fresh Start)', dates:'Dec 15 – Dec 21', start:'2026-12-15', end:'2026-12-21', freq:'3x/week', target:3,
@@ -199,9 +199,9 @@ const PHASES = [
          {t:'<b>Dec 18: Leave for trip</b>', from:'2026-12-18', to:'2026-12-18'},
          {t:'Stand/walk every 1–2 hrs on flights', from:'2026-12-18', to:'2026-12-21'}] },
   { id:'w3', name:'Week 3', dates:'Dec 22 – Dec 28', start:'2026-12-22', end:'2026-12-28', freq:'3x/week', target:3,
-    ex:['<b>Flat-back 2-leg isometric bridges</b> (floor or heels in low rings, knees bent 35–45°, 4×20–30s)',
-        '<b>Floor clamshells</b> (3×15/side)',
-        '<b>Ring-assisted squats</b> (rings at waist height, smooth depth only, arms offload 10–30%, 3×10)',
+    ex:['<b>Flat-back 2-leg isometric bridges</b> (yoga mat or heels in low TRX cradles, knees bent 35–45°, 4×20–30s)',
+        '<b>Floor clamshells</b> (3×15/side — add light yoga band when easy)',
+        '<b>TRX-assisted squats</b> (TRX at waist height, smooth depth only, arms offload 10–30%, 3×10)',
         'Calf raises (3×15)'],
     st:['<b>Right-leg front splits</b> &amp; <b>backbends</b>',
         'Bent-knee frog / straddle with <b>left knee slightly bent</b>',
@@ -209,53 +209,53 @@ const PHASES = [
     act:['<b>Noticeable daily walking &amp; squatting relief begins</b>',
          'Daily support: Warm rice pack + Collagen/Vit C pre-strength + Creatine 3–5g'] },
   { id:'w4', name:'Week 4', dates:'Dec 29 – Jan 4', start:'2026-12-29', end:'2027-01-04', freq:'3x/week', target:3,
-    ex:['<b>Slow 2-leg bridge lowers</b> (3×10–12, 3s down) or <b>Ring isometric bridges</b> (4×30–45s)',
-        '<b>Ring-assisted single-leg RDLs</b> (fingertips on rings, soft left knee, 3s down, 3×10)',
-        '<b>Floor clamshells</b> (3×15/side) + <b>Ring-assisted split squats</b> (3×8–10)'],
+    ex:['<b>Slow 2-leg bridge lowers</b> (3×10–12, 3s down) or <b>TRX isometric bridges</b> (heels in cradles, 4×30–45s)',
+        '<b>TRX-assisted single-leg RDLs</b> (light grip on TRX, soft left knee, 3s down, 3×10)',
+        '<b>Banded clamshells</b> (3×15/side) + <b>TRX-assisted split squats</b> (3×8–10)'],
     st:['<b>Right-leg front splits</b> &amp; <b>backbends</b>',
-        '<b>Modified middle splits / pancake:</b> 5–10° micro-bend in left knee (or rolled towel under knee)',
-        'Left bent-knee forward fold &amp; strap stretch (10° bend, toes pointed)'],
+        '<b>Modified middle splits / pancake:</b> 5–10° micro-bend in left knee (or rolled towel/block under knee)',
+        'Left bent-knee forward fold &amp; yoga band/strap stretch (10° bend, toes pointed)'],
     act:['Modified pole OK (spins, inverts, backbends, right splits; <b>NO left front splits &amp; NO left knee hangs</b>)',
          'If bouldering: <b>skip left heel hooks, deep left high-steps &amp; drop knees; downclimb every problem</b>'] },
   { id:'w5', name:'Week 5', dates:'Jan 5 – Jan 11', start:'2027-01-05', end:'2027-01-11', freq:'3x/week', target:3,
-    ex:['<b>1-leg eccentric bridge lowers</b> (3×8) OR <b>Slow ring hamstring curls</b> (only if isometrics feel calm — 3–4s out, stop shy of locked knee, 3×6–8)',
-        '<b>Ring-assisted single-leg RDLs</b> (3×10) &amp; <b>Ring-assisted reverse lunges</b> (3×10)',
-        '<b>Floor clamshells</b> (3×15/side)'],
+    ex:['<b>1-leg eccentric bridge lowers</b> (3×8) OR <b>Slow TRX hamstring curls</b> (only if isometrics feel calm — heels in cradles, 3–4s out, stop shy of locked knee, 3×6–8)',
+        '<b>TRX-assisted single-leg RDLs</b> (3×10) &amp; <b>TRX-assisted reverse lunges</b> (3×10)',
+        '<b>Banded clamshells</b> (3×15/side)'],
     st:['<b>Right-leg splits</b> &amp; <b>backbends</b>',
-        '<b>Middle splits</b> on blocks/slider with soft left knee (stop before inner-back knee tension)',
-        'Left half-splits on blocks (10° knee bend)'],
+        '<b>Middle splits</b> on yoga blocks with soft left knee (stop before inner-back knee tension)',
+        'Left half-splits on yoga blocks (10° knee bend)'],
     act:['Test 1–2 gentle yoga flows to prep for YTT (use blocks &amp; 5–10° left-knee micro-bend)'] },
   { id:'w6', name:'Week 6', dates:'Jan 12 – Jan 16', start:'2027-01-12', end:'2027-01-16', freq:'2–3x/week', target:2,
-    ex:['Light <b>ring-assisted RDLs</b> &amp; <b>2-leg isometric holds</b> (3×30s)',
-        '<b>Floor clamshells</b> (2–3×15/side)'],
+    ex:['Light <b>TRX-assisted RDLs</b> &amp; <b>2-leg isometric holds</b> (3×30s)',
+        '<b>Banded clamshells</b> (2–3×15/side)'],
     st:['Gentle backbends, right-leg stretches, bent-knee yoga folds &amp; soft-knee straddles'],
     act:['Taper heavy workouts so legs are fresh for YTT'] },
   { id:'w65', name:'Weeks 6.5–8', dates:'Jan 17 – Jan 29', start:'2027-01-17', end:'2027-01-29', freq:'2–3x/wk', target:2, hl:true,
     ex:['<b>Flat-back isometric bridge holds only</b> (3×30–45s, 2–3x/wk to calm tendon)',
-        '<b>Floor clamshells</b> (2×15/side for hip stability)'],
+        '<b>Floor/banded clamshells</b> (2×15/side for hip stability)'],
     st:['<b>Full backbends</b> (<i>Urdhva Dhanurasana</i>, Camel, Cobra) &amp; <b>right-leg splits</b> OK',
         '<b>Middle splits / wide-leg folds</b> (<i>Upavistha Konasana</i>): 5–10° micro-bend in left knee',
         '5–10° micro-bend in left knee in Down Dog, Pyramid, Triangle, Forward Folds'],
     act:['<b>YOGA TEACHER TRAINING (Jan 17–29)</b>',
-         'Use blocks; skip full straight-leg left front &amp; middle splits',
+         'Use yoga blocks; skip full straight-leg left front &amp; middle splits',
          'Daily support: Warm rice pack + Creatine 3–5g'] },
   { id:'w9', name:'Weeks 9–12', dates:'Jan 30 – Feb 28', start:'2027-01-30', end:'2027-02-28', freq:'3x/week', target:3,
-    ex:['<b>Slow ring hamstring curls</b> (3×8–10, controlled 3–4s eccentric)',
-        '<b>1-leg bridges</b> (3×10) &amp; <b>Ring-assisted single-leg RDLs</b> (3×10)',
-        '<b>Ring-assisted split squats</b> (3×10) &amp; <b>Clamshells</b> (3×15/side)'],
+    ex:['<b>Slow TRX hamstring curls</b> (3×8–10, controlled 3–4s eccentric)',
+        '<b>1-leg bridges</b> (3×10) &amp; <b>TRX-assisted single-leg RDLs</b> (3×10)',
+        '<b>TRX-assisted split squats</b> (3×10) &amp; <b>Banded clamshells</b> (3×15/side)'],
     st:['<b>Full backbends &amp; right-leg splits</b>',
         'Gradually straighten left knee in <b>middle splits</b> &amp; pancake',
-        'Left active half-splits &amp; elevated front splits on blocks (2–3x/wk max)'],
+        'Left active half-splits &amp; elevated front splits on yoga blocks (2–3x/wk max)'],
     act:['<b>Substantial tendon remodeling complete</b> (daily life, strength &amp; normal yoga pain-free)',
-         'Reintroduce light left heel hooks in bouldering ONLY if slow ring curls are 100% pain-free'] },
+         'Reintroduce light left heel hooks in bouldering ONLY if slow TRX curls are 100% pain-free'] },
   { id:'m3', name:'Months 3–6', dates:'Mar – Jun 2027', start:'2027-03-01', end:'2027-06-30', freq:'2x/week', target:2,
-    ex:['Continue hamstring/calf/quad ring strength &amp; clamshells (2x/week) for lifelong KL Grade 2 joint preservation'],
+    ex:['Continue hamstring/calf/quad TRX &amp; band strength + clamshells (2x/week) for lifelong KL Grade 2 joint preservation'],
     st:['<b>Full middle splits, backbends, right splits</b>',
         'Gradually straighten left knee into <b>full left front splits</b> (2–3x/wk max, active engagement)'],
     act:['<b>100% healed for deep, straight-leg front &amp; middle splits</b>',
          'Long-term OA habit: downclimb bouldering problems, avoid locked-out knee hyperextension, skip routine knee steroid shots'] },
 ];
-const RULE = '<b>Key Safety Rules (Splits, Rings, Pole &amp; Bouldering):</b><br>• <b>No Compression Behind Left Knee:</b> Skip left knee hangs on pole (hooks, Genie, Jasmine) and never hook the back of your left knee over a gymnastic ring/strap.<br>• <b>Middle Splits:</b> Swap straight-leg middle splits for <b>bent-knee frog pose</b> in Weeks 1–3; reintroduce in Week 4 with a 5–10° micro-bend or rolled towel.<br>• <b>Bouldering:</b> Skip left heel hooks, deep left high-step rock-overs &amp; drop knees for 6–12 weeks; <b>downclimb every problem</b> long-term for KL Grade 2 knees.<br>• <b>Early Loading:</b> Always load flat on your back (no seated heel-digs!). Follow the 24-hr rule (≤ 3/10 during, normal next morning).';
+const RULE = '<b>Key Safety Rules (Splits, TRX, Pole &amp; Bouldering):</b><br>• <b>No Compression Behind Left Knee:</b> Skip left knee hangs on pole (hooks, Genie, Jasmine) and keep heels in TRX cradles only — never hook the back of your left knee over a strap.<br>• <b>Middle Splits:</b> Swap straight-leg middle splits for <b>bent-knee frog pose</b> in Weeks 1–3; reintroduce in Week 4 with a 5–10° micro-bend or rolled towel/block.<br>• <b>Bouldering:</b> Skip left heel hooks, deep left high-step rock-overs &amp; drop knees for 6–12 weeks; <b>downclimb every problem</b> long-term for KL Grade 2 knees.<br>• <b>Early Loading:</b> Always load flat on your back (no seated heel-digs!). Follow the 24-hr rule (≤ 3/10 during, normal next morning).';
 
 /* ================= DATE HELPERS ================= */
 const pad = n => String(n).padStart(2,'0');
@@ -366,7 +366,7 @@ function sectionsHTML(day){
     return `<div class="sec"><div class="sechead"><h3>${s.label}</h3>${count}</div>${s.items.map(itemHTML).join('')}</div>`;
   }).join('');
 }
-const ruleHTML = (open) => `<details class="card note" ${open?'open':''}><summary>Key Safety Rules (Splits, Rings, Pole &amp; Bouldering)</summary><p style="margin:8px 0 0">${RULE.replace('<b>Key Safety Rules (Splits, Rings, Pole &amp; Bouldering):</b><br>','')}</p></details>`;
+const ruleHTML = (open) => `<details class="card note" ${open?'open':''}><summary>Key Safety Rules (Splits, TRX, Pole &amp; Bouldering)</summary><p style="margin:8px 0 0">${RULE.replace('<b>Key Safety Rules (Splits, TRX, Pole &amp; Bouldering):</b><br>','')}</p></details>`;
 const ring = (d,t) => { const p = t ? Math.round(d/t*100) : 0;
   return `<div class="ring ${t && d===t?'full':''}" style="--p:${p}"><span>${t? (d===t?'✓':`${d}/${t}`) : '–'}</span></div>`; };
 

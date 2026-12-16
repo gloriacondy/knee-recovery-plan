@@ -1,4 +1,4 @@
-const CACHE = 'knee-plan-v5';
+const CACHE = 'knee-plan-v6';
 const ASSETS = [
   './',
   './index.html',
