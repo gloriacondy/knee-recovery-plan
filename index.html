@@ -36,7 +36,8 @@ header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--b
 .nav{display:flex;align-items:center;gap:8px;margin-top:4px}
 .nav .arrow{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;color:var(--accent)}
 .nav .arrow:disabled{opacity:.3}
-.nav .center{flex:1;text-align:center;border:0;background:transparent;padding:2px 0}
+.nav .center{flex:1;text-align:center;border:0;background:transparent;padding:2px 0;position:relative;overflow:hidden}
+.nav .center input[type="date"]{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;-webkit-appearance:none}
 .nav .big{font-size:20px;font-weight:700;display:block}
 .nav .small{font-size:13px;color:var(--muted);display:block}
 main{padding:12px 14px calc(env(safe-area-inset-bottom) + 92px);max-width:760px;margin:0 auto}
@@ -380,8 +381,9 @@ function renderDay(){
   const day = getDay(cur), st = dayStats(day), isToday = cur === todayIso();
   $nav.innerHTML = `
     <button class="arrow" data-act="prev" ${cur<=START?'disabled':''} aria-label="Previous day">‹</button>
-    <button class="center" data-act="pick"><span class="big">${fmt(cur)}</span><span class="small">${isToday?'Today':fmt(cur,{year:'numeric'})} · tap to pick date</span></button>
+    <div class="center"><span class="big">${fmt(cur)}</span><span class="small">${isToday?'Today':fmt(cur,{year:'numeric'})} · tap to pick date</span><input type="date" id="inlineDatePick" min="${START}" max="${END}" value="${cur}" aria-label="Pick date"></div>
     <button class="arrow" data-act="next" ${cur>=END?'disabled':''} aria-label="Next day">›</button>`;
+  document.getElementById('inlineDatePick').onchange = e => { if (e.target.value){ cur = clamp(e.target.value); render(); } };
   $main.className = '';
   $main.innerHTML = `
     <div>${isToday?'<span class="chip today">Today</span>':''}<span class="chip">${day.tag}</span><span class="chip">${day.sub}</span></div>
