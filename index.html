@@ -255,7 +255,7 @@ const PHASES = [
     act:['<b>100% healed for deep, straight-leg front &amp; middle splits</b>',
          'Long-term OA habit: downclimb bouldering problems, avoid locked-out knee hyperextension, skip routine knee steroid shots'] },
 ];
-const RULE = '<b>Key Safety Rules (Splits, TRX, Pole &amp; Bouldering):</b><br>• <b>No Compression Behind Left Knee:</b> Skip left knee hangs on pole (hooks, Genie, Jasmine) and keep heels in TRX cradles only — never hook the back of your left knee over a strap.<br>• <b>Middle Splits:</b> Swap straight-leg middle splits for <b>bent-knee frog pose</b> in Weeks 1–3; reintroduce in Week 4 with a 5–10° micro-bend or rolled towel/block.<br>• <b>Bouldering:</b> Skip left heel hooks, deep left high-step rock-overs &amp; drop knees for 6–12 weeks; <b>downclimb every problem</b> long-term for KL Grade 2 knees.<br>• <b>Early Loading:</b> Always load flat on your back (no seated heel-digs!). Follow the 24-hr rule (≤ 3/10 during, normal next morning).';
+const RULE = '<b>Key Safety Rules (Splits, TRX, Pole, Ball &amp; Bouldering):</b><br>• <b>No Compression Behind Left Knee:</b> Skip left knee hangs on pole (hooks, Genie, Jasmine), keep heels in TRX cradles only, and <b>never roll a ball directly behind the knee or on the sore tendon</b> (roll outer glutes, mid-hamstring belly &amp; lower calf only).<br>• <b>Middle Splits:</b> Swap straight-leg middle splits for <b>bent-knee frog pose</b> in Weeks 1–3; reintroduce in Week 4 with a 5–10° micro-bend or rolled towel/block.<br>• <b>Bouldering:</b> Skip left heel hooks, deep left high-step rock-overs &amp; drop knees for 6–12 weeks; <b>downclimb every problem</b> long-term for KL Grade 2 knees.<br>• <b>Early Loading:</b> Always load flat on your back (no seated heel-digs!). Follow the 24-hr rule (≤ 3/10 during, normal next morning).';
 
 /* ================= DATE HELPERS ================= */
 const pad = n => String(n).padStart(2,'0');
@@ -326,7 +326,10 @@ function getDay(ds){
       'Creatine monohydrate (3–5g daily)'
     ], `${ds}|${p.id}|rest|`) });
   } else {
-    sections.push({ id:'st', label:'Safe Stretches & Mobility', items: mk(p.st, `${ds}|${p.id}|st|`) });
+    sections.push({ id:'st', label:'Safe Stretches & Mobility', items: mk([
+      ...p.st,
+      'Optional massage ball (1–2 min, gentle): outer glutes, mid-hamstring belly &amp; lower calf/foot — <i>never behind the knee or on the sore tendon</i>'
+    ], `${ds}|${p.id}|st|`) });
     sections.push({ id:'ex', label:'Recovery Check (24-hr Rule)', items: mk([
       '24-hr check: knee feels calm after yesterday’s loading (≤ 3/10, no morning stiffness)',
       'Warm rice pack (15–20 min) + Creatine (3–5g daily)'
@@ -366,7 +369,7 @@ function sectionsHTML(day){
     return `<div class="sec"><div class="sechead"><h3>${s.label}</h3>${count}</div>${s.items.map(itemHTML).join('')}</div>`;
   }).join('');
 }
-const ruleHTML = (open) => `<details class="card note" ${open?'open':''}><summary>Key Safety Rules (Splits, TRX, Pole &amp; Bouldering)</summary><p style="margin:8px 0 0">${RULE.replace('<b>Key Safety Rules (Splits, TRX, Pole &amp; Bouldering):</b><br>','')}</p></details>`;
+const ruleHTML = (open) => `<details class="card note" ${open?'open':''}><summary>Key Safety Rules (Splits, TRX, Pole, Ball &amp; Bouldering)</summary><p style="margin:8px 0 0">${RULE.replace('<b>Key Safety Rules (Splits, TRX, Pole, Ball &amp; Bouldering):</b><br>','')}</p></details>`;
 const ring = (d,t) => { const p = t ? Math.round(d/t*100) : 0;
   return `<div class="ring ${t && d===t?'full':''}" style="--p:${p}"><span>${t? (d===t?'✓':`${d}/${t}`) : '–'}</span></div>`; };
 
