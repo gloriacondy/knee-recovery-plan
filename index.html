@@ -132,7 +132,10 @@ dialog .btn{width:100%;margin-bottom:8px}
 <header class="top">
   <div class="titlerow">
     <div class="apptitle">Knee Recovery Plan</div>
-    <button class="iconbtn" id="settingsBtn" aria-label="Settings">⚙︎</button>
+    <div style="display:flex;align-items:center;gap:2px">
+      <button class="iconbtn" id="refreshBtn" aria-label="Refresh app" title="Check for updates">↻</button>
+      <button class="iconbtn" id="settingsBtn" aria-label="Settings">⚙︎</button>
+    </div>
   </div>
   <div class="nav" id="nav"></div>
 </header>
@@ -468,6 +471,14 @@ document.addEventListener('visibilitychange', () => {
 /* ================= SETTINGS / BACKUP ================= */
 const dlg = document.getElementById('settings');
 const toast = m => { const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); };
+document.getElementById('refreshBtn').onclick = async () => {
+  toast('Checking for updates...');
+  try {
+    if ('caches' in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+    if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update())); }
+  } catch {}
+  location.reload();
+};
 document.getElementById('settingsBtn').onclick = () => dlg.showModal();
 document.getElementById('closeSettings').onclick = () => dlg.close();
 document.getElementById('exportBtn').onclick = async () => {
