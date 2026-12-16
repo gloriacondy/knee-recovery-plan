@@ -124,6 +124,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 dialog h3{margin:0 0 8px}
 dialog p{color:var(--muted);font-size:14px;margin:6px 0 12px}
 dialog .btn{width:100%;margin-bottom:8px}
+.notesbox{width:100%;min-height:76px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);padding:10px;font:inherit;font-size:15px;resize:vertical;margin-top:6px}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);background:var(--text);color:var(--bg);
   padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
 .toast.show{opacity:1}
@@ -276,6 +277,7 @@ const LAST_BLOCK = blockIdx(END);
 const KEY = 'kneeplan.v1';
 let S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
 S.checks ||= {};
+S.notes ||= {};
 let UI; try { UI = JSON.parse(localStorage.getItem('kneeplan.ui')) || {}; } catch { UI = {}; }
 let view = UI.view || 'day';
 let tableMode = UI.tableMode || 'cards';
@@ -389,8 +391,20 @@ function renderDay(){
     <div>${isToday?'<span class="chip today">Today</span>':''}<span class="chip">${day.tag}</span><span class="chip">${day.sub}</span></div>
     <div class="progress"><div class="bar"><i style="width:${st.t?st.d/st.t*100:0}%"></i></div><span>${st.d} of ${st.t} done</span></div>
     <div class="card ${day.hl?'hl':''}">${sectionsHTML(day)}</div>
+    <div class="card">
+      <div class="sechead"><h3>Daily Notes</h3><span class="count" id="noteSaved"></span></div>
+      <textarea class="notesbox" id="dayNote" placeholder="Log pain level (0–10), stiffness, how your knee felt today...">${(S.notes[cur]||'').replace(/</g,'&lt;')}</textarea>
+    </div>
     ${ruleHTML(false)}
     ${!isToday && todayIso()>=START && todayIso()<=END ? '<div class="center-row"><button class="btn" data-act="today">Jump to today</button></div>' : ''}`;
+  const dn = document.getElementById('dayNote');
+  if (dn) dn.oninput = e => {
+    const v = e.target.value;
+    if (v.trim()) S.notes[cur] = v; else delete S.notes[cur];
+    save();
+    const ns = document.getElementById('noteSaved');
+    if (ns) ns.textContent = 'Saved ✓';
+  };
 }
 
 function renderWeek(){
